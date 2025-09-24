@@ -4,20 +4,30 @@
 #include <iostream>
 #include <iomanip>
 using namespace std;
+const int EXEMPTION = 5000;
 int main()
 {
-	double value,assessment, tax;
-
+	double value,assessment, annualTax,quarterlyTax;
+	
 	//Request data from user
 	cout << "Please enter a property value:";
 	//	Calculate tax
-	cin >> value;
+	cin >> value;	
+	
+
 	//	1.	Estimate Value
 	assessment = value * .6;
+	assessment -= EXEMPTION;
+
+		
 	//	2.	Calculate Value tax
-	tax = (assessment / 100) * 1.18; //property tax is 1.18 per 100 dollars
-	//	Output Tax
-	cout << "Your property tax is: $"<< setprecision(2)<<fixed << tax;
+	// Annual Payment = AssessmentValue / 100 * taxRate
+	
+	annualTax = (assessment / 100) * 1.18; //property tax is 1.18 per 100 dollars
+	//QuartylPayment = AnnualPayment / 4
+	quarterlyTax = annualTax / 4;
+	cout<<left<< setw(30)<< "Your property tax is: $" << setprecision(2) << fixed<<right<<setw(10) << annualTax<<endl;
+	cout<<left << setw(30) << "Your quaterly payment is: $"<<right<<setw(10) << quarterlyTax;
 	return 0;
 }
 
