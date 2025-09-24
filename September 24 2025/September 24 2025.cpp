@@ -2,10 +2,23 @@
 //
 
 #include <iostream>
-
+#include <iomanip>
+using namespace std;
 int main()
 {
-    std::cout << "Hello World!\n";
+	double value,assessment, tax;
+
+	//Request data from user
+	cout << "Please enter a property value:";
+	//	Calculate tax
+	cin >> value;
+	//	1.	Estimate Value
+	assessment = value * .6;
+	//	2.	Calculate Value tax
+	tax = (assessment / 100) * 1.18; //property tax is 1.18 per 100 dollars
+	//	Output Tax
+	cout << "Your property tax is: $"<< setprecision(2)<<fixed << tax;
+	return 0;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
